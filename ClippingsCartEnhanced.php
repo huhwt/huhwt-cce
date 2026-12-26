@@ -739,7 +739,6 @@ class ClippingsCartEnhanced extends ClippingsCartModule
 
     /**
      * @param Tree $tree
-     * @param array $cart
      *
      * @return Menu | null              // transfer to TSM will only be done for INDI and FAM
      */
@@ -1006,7 +1005,6 @@ class ClippingsCartEnhanced extends ClippingsCartModule
 
     /**
      * @param Tree $tree
-     * @param Route $route
      *
      * @return Menu|null
      */
@@ -1254,7 +1252,7 @@ class ClippingsCartEnhanced extends ClippingsCartModule
                 $this->addAllCirclesToCart($tree);
                 break;
 
-                default;
+                default:
             case 'ADD_ALL_CIRCLES':
                 $this->put_CartActs($tree, 'ALL_CIRCLES', 'allC');
                 $_dname = 'wtVIZ-DATA~all circles';
@@ -1750,9 +1748,6 @@ class ClippingsCartEnhanced extends ClippingsCartModule
      * upload a local list of xrefs into CCE
      *
      * @param ServerRequestInterface $request
-     * @param Tree      $tree
-     * @param string    $exec
-     * @param string    $encoding
      * 
      * @return ResponseInterface
      *
