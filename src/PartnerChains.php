@@ -31,7 +31,7 @@ class PartnerChains
 
         $stop = (object)[];                                 // avoid endless loops
         $stop->indiList = [];
-        $stop->indiList[] = $family->husband()->xref();
+        $stop->indiList[] = $individual->xref();
         $stop->familyList = [];
 
         $this->chainRootNode->chains = $this->getPartnerChainsRecursive($this->chainRootNode, $stop);
@@ -90,7 +90,7 @@ class PartnerChains
      */
     public function countPartnerChains(array $chains): int
     {
-        $allcount = 0;
+        $allcount = 1;                  // the root node is not part of $chains
         $counter = 0;
         foreach ($chains as $chain) {
             $this->countPartnerChainsRecursive($chain, $counter);
